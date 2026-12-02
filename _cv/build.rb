@@ -108,6 +108,7 @@ def render
   b.local_variable_set(:site_url, config['url'].to_s.sub(%r{/\z}, ''))
   b.local_variable_set(:publications, publications)
   b.local_variable_set(:source_hash, source_hash)
+  b.local_variable_set(:generated_on, Date.today.strftime('%-d %B %Y'))
   ERB.new(File.read(TEMPLATE), trim_mode: '<>').result(b)
 end
 
