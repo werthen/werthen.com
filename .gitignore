@@ -16,3 +16,20 @@ vendor/
 
 # Generated LaTeX build output for the PDF CV
 _cv/build/
+
+# OS-generated files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
