@@ -2,9 +2,45 @@
 {% elsif page.url == '/cv/' %}{% assign active_nav = 'cv' %}
 {% else %}{% assign active_nav = '' %}{% endif %}
 <nav class="topnav" aria-label="Main">
-  <a href="{{ base_path }}/" class="topnav-home" aria-label="Home">LWB</a>
+  <a href="{{ base_path }}/" class="topnav-home" aria-label="Home">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" viewBox="119.1 184.22 77.97 69.01">
+      <path d="m 36.688784,103.24628 h 84.028266 a 3.1042212,3.1246517 0 0 1 3.1042,3.12465 v 81.63011 a 3.1042212,3.1246517 0 0 1 -3.1042,3.12466 H 36.688784 a 3.1042212,3.1246517 0 0 1 -3.104223,-3.12466 v -81.63011 a 3.1042212,3.1246517 0 0 1 3.104223,-3.12465 z" transform="matrix(0.63249969,0,0,0.57027529,108.21474,134.67994)"/>
+      <path d="m 45.966797,102.88672 c -7.064217,0 -12.869144,5.80688 -12.869141,12.87109 v 63.52735 c -3e-6,7.06421 5.804924,12.86914 12.869141,12.86914 h 66.277343 c 7.06421,-1e-5 12.86914,-5.80493 12.86914,-12.86914 v -63.52735 c 0,-7.06421 -5.80493,-12.87109 -12.86914,-12.87109 z m 0,7.41406 h 66.277343 c 3.05754,0 5.45508,2.3995 5.45508,5.45703 v 63.52735 c 0,3.05753 -2.39754,5.45507 -5.45508,5.45507 H 45.966797 c -3.057538,0 -5.457033,-2.39754 -5.457031,-5.45507 v -63.52735 c -2e-6,-3.05754 2.399493,-5.45703 5.457031,-5.45703 z" transform="matrix(0.84727734,0,0,0.77304147,91.056883,104.68918)"/>
+      <g class="logo-letters">
+        <path d="m 141.62891,200.9668 -6,0.0254 0.0117,3 0.12305,29.74609 a 3.0003,3.0003 0 0 0 3.01172,2.98828 l 38.23828,-0.16406 3,-0.0117 -0.0254,-6 -3,0.0117 -35.23633,0.15039 -0.11133,-26.74609 z"/>
+        <path d="m 179.91016,200.92187 -5.99805,0.0645 0.0312,3 0.125,11.58984 -3.95899,4.70899 -2.70312,0.0312 v -6.58789 a 3.0003,3.0003 0 0 0 -5.41602,-1.77735 l -6.17382,8.39649 H 153.5 l -0.10352,-16.38868 -0.0195,-3 -6,0.0371 0.0195,3 0.1211,19.3711 a 3.0003,3.0003 0 0 0 3,2.98047 h 6.8164 A 3.0003,3.0003 0 0 0 159.75,225.125 l 1.65625,-2.25195 v 0.47461 a 3.0003,3.0003 0 0 0 3.0332,3 l 7.11328,-0.0781 a 3.0003,3.0003 0 0 0 2.26368,-1.06836 l 5.56054,-6.61523 a 3.0003,3.0003 0 0 0 0.70313,-1.96094 l -0.13672,-12.70313 z"/>
+      </g>
+    </svg>
+  </a>
+  <div class="topnav-right">
   <ul>
     <li><a href="{{ base_path }}/publications/"{% if active_nav == 'publications' %} aria-current="page"{% endif %}>Publications</a></li>
     <li><a href="{{ base_path }}/cv/"{% if active_nav == 'cv' %} aria-current="page"{% endif %}>CV</a></li>
   </ul>
+  <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Toggle dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+  </div>
 </nav>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.currentScript.previousElementSibling.querySelector('.theme-toggle');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function sync() {
+    var dark = current() === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = dark ? '#151716' : '#FBFBF9'; });
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  mq.addEventListener && mq.addEventListener('change', sync);
+  sync();
+})();
+</script>
